@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Quote Widget | Demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf5f2;color:#142b25;font:1rem/1.55 system-ui,sans-serif}main{max-width:39rem;margin:clamp(1rem,6vw,4rem) auto;padding:clamp(1rem,5vw,2rem);background:white;border:1px solid #cedfd7;border-radius:1.2rem}h1{line-height:1.15;margin:.35rem 0 0}label{display:block;font-weight:650;margin-top:.9rem}input,select,textarea{width:100%;font:inherit;color:inherit;background:#fff;padding:.6rem;border:1px solid #8a9f96;border-radius:.45rem}button,.go{display:inline-block;background:#075642;border:0;border-radius:.45rem;color:white;font:inherit;font-weight:650;padding:.65rem .9rem;margin-top:1rem}button{cursor:pointer}:focus-visible{outline:3px solid #ac4c00;outline-offset:2px}small{display:block;color:#415c52}output{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf5f2;border-radius:.45rem;padding:.8rem;margin-top:1rem}output:empty{display:none}[hidden]{display:none!important}
+</style>
+<main>
+<small>WEBSITE DEMO</small><h1>Get a quote on WhatsApp</h1>
+<p>Fill in a few details and preview your message. Nothing is sent until you tap Send in WhatsApp.</p>
+<form id="quote">
+<label for="phone">Business WhatsApp number (demo setting)</label>
+<input id="phone" type="tel" required maxlength="30" placeholder="Country code and number" aria-describedby="number-help">
+<small id="number-help">Use your own business number to test this demo.</small>
+<label for="name">Your name</label>
+<input id="name" autocomplete="name" required maxlength="80">
+<label for="service">What do you need?</label>
+<select id="service"><option>New website</option><option>Website redesign</option><option>Brand images</option><option>Video ad</option><option>Other</option></select>
+<label for="details">Tell us about the project</label>
+<textarea id="details" rows="4" required maxlength="500"></textarea>
+<button type="submit">Preview message</button>
+</form>
+<output id="preview" role="status"></output>
+<a id="go" class="go" hidden target="_blank" rel="noopener noreferrer">Continue to WhatsApp</a>
+</main>
+<script src="./quote-widget.js"></script>
+<script>
+const el = (id) => document.getElementById(id);
+const form = el("quote"), go = el("go"), preview = el("preview");
+function reset(){go.hidden = true; go.removeAttribute("href"); preview.textContent = "";}
+form.addEventListener("input",reset);
+form.addEventListener("submit", (event) => {
+  event.preventDefault(); reset();
+  try {
+    const link = buildQuoteLink(el("phone").value, {name:el("name").value,service:el("service").value,details:el("details").value});
+    preview.textContent = new URL(link).searchParams.get("text");
+    go.href = link; go.hidden = false;
+  } catch (error) { preview.textContent = error.message; }
+});
+</script>
+</html>
